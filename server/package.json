@@ -1,0 +1,21 @@
+{
+  "name": "pm-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Project management API (Express + SQLite via node:sqlite)",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --no-warnings=ExperimentalWarning src/index.js",
+    "dev": "node --no-warnings=ExperimentalWarning --watch src/index.js",
+    "seed": "node --no-warnings=ExperimentalWarning src/seed.js --reset",
+    "test": "node --no-warnings=ExperimentalWarning --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
