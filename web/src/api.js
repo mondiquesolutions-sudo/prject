@@ -1,5 +1,5 @@
 async function request(method, url, body) {
-  const res = await fetch(`/api${url}`, {
+  const res = await fetch(`api${url}`, {
     method,
     headers: body ? { 'Content-Type': 'application/json' } : undefined,
     body: body ? JSON.stringify(body) : undefined,
@@ -26,5 +26,5 @@ export const api = {
   updateTask: (id, t) => request('PUT', `/tasks/${id}`, t),
   deleteTask: (id) => request('DELETE', `/tasks/${id}`),
   stats: (project) => request('GET', `/stats${qs({ project })}`),
-  exportUrl: (filters) => `/api/export.csv${qs(filters)}`,
+  exportUrl: (filters) => `api/export.csv${qs(filters)}`,
 };

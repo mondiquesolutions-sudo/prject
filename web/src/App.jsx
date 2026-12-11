@@ -55,11 +55,14 @@ export default function App() {
     setTasks(t); setStats(s); setMeta(m);
   }, []);
 
-  useEffect(() => {
+  const bootstrap = useCallback(() => {
+    setError('');
     Promise.all([api.meta(), loadProjects()])
       .then(([m]) => setMeta(m))
-      .catch(() => setError('Cannot reach the API server. Start it with "npm run dev" in /server.'));
+      .catch((e) => setError(`Cannot reach the API server (${e.message}). Start it with "npm run dev" in /server.`));
   }, [loadProjects]);
+
+  useEffect(() => { bootstrap(); }, [bootstrap]);
 
   useEffect(() => {
     if (projectId) localStorage.setItem('pm.project', projectId);
@@ -74,7 +77,14 @@ export default function App() {
 
   const project = projects.find((p) => p.id === projectId);
 
-  if (error) return <div className="content"><div className="error">{error}</div></div>;
+  if (error) {
+    return (
+      <div className="content">
+        <div className="error">{error}</div>
+        <div><button className="btn primary" onClick={bootstrap}>Retry</button></div>
+      </div>
+    );
+  }
   if (!meta) return <div className="content muted">Loading…</div>;
 
   return (
